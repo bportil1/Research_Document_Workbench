@@ -11,7 +11,10 @@ from typing import Any
 from .errors import DocumentEngineError
 
 try:
-    from pah_jobs.exchange import observed as _monitor
+    try:
+        from pah_jobs.exchange import observed as _monitor
+    except ImportError:
+        from pah_shared.job_telemetry.exchange import observed as _monitor
 except ImportError:
     def _monitor(owner, label):
         return lambda function: function
