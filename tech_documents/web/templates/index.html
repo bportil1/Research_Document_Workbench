@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Document Workbench</title>
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    href="/static/vendor/preview/katex/dist/katex.min.css">
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css">
+    href="/static/vendor/preview/highlight/styles/github-dark.min.css">
   <link rel="stylesheet" href="/static/vendor/reveal/dist/reveal.css">
   <link rel="stylesheet" href="/static/vendor/reveal/dist/theme/white.css">
   <link rel="stylesheet" href="/static/styles.css">
@@ -22,6 +22,7 @@
         <span id="detachedModeBadge" class="detached-mode-badge" hidden>Editor window</span>
       </div>
       <div id="status" class="status">Ready</div>
+      <div id="previewAssetNotice" class="status" role="status" hidden>Some local preview assets are missing. Editing remains available; rich rendering requires locally provisioned assets.</div>
     </div>
     <div class="top-actions">
       <select id="projectSelect" title="Project"></select>
@@ -601,16 +602,17 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked@14.1.2/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="/static/vendor/preview/marked/lib/marked.umd.js"></script>
+  <script src="/static/vendor/preview/dompurify/dist/purify.min.js"></script>
   <script src="/static/highlight_compat.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/common.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="/static/vendor/preview/highlight/highlight.min.js"></script>
+  <script src="/static/vendor/preview/katex/dist/katex.min.js"></script>
+  <script src="/static/vendor/preview/katex/dist/contrib/auto-render.min.js"></script>
+  <script src="/static/vendor/preview/mermaid/dist/mermaid.min.js"></script>
+  <script src="/static/vendor/preview/jspdf/dist/jspdf.umd.min.js"></script>
   <script src="/static/vendor/ace/ace.js"></script>
   <script src="/static/vendor/reveal/dist/reveal.js"></script>
+  <script src="/static/preview_compat.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

@@ -78,7 +78,7 @@ The core has no mandatory web-framework or notebook dependency at import time. N
 
 ## Privacy and safe use
 
-Workbench is designed for local use and normally binds the standalone web UI to `127.0.0.1`. Notebook code and LaTeX compilation can execute local code; use trusted projects and review untrusted source before running or compiling it. Some browser preview libraries are referenced from CDNs unless provisioned locally, and the vendor-asset scripts retrieve specific browser packages when run; **local document processing does not mean every optional browser dependency is offline by default**.
+Workbench is designed for local use and normally binds the standalone web UI to `127.0.0.1`. Notebook code and LaTeX compilation can execute local code; use trusted projects and review untrusted source before running or compiling it. The live Workbench loads browser preview libraries only from local assets and restricts automatic browser subresource requests to its own origin. Asset provisioning requires the PAH_Shared runtime policy contract (0.4.1 or compatible), current managed permission or explicit standalone consent. Missing assets degrade rich previews rather than falling back to CDNs. Tectonic uses cached packages when external downloads are not permitted. This is managed-operation enforcement, not a sandbox for trusted notebook cells, TeX/Quarto projects, other local executables, or exported documents opened outside the Workbench.
 
 ## Documentation and attribution
 

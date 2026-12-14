@@ -9,6 +9,7 @@ figures/*
 # Vendored browser dependency populated by scripts/vendor_ace.py
 tech_documents/web/static/vendor/ace/
 tech_documents/web/static/vendor/reveal/
+tech_documents/web/static/vendor/preview/
 *.egg-info/
 
 # Locally installed, versioned presentation styles (PS-03)

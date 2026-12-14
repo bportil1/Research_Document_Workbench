@@ -39,7 +39,7 @@ The browser application under `tech_documents/web/` retains the existing editor 
 - live Reveal.js notebook presentations and preflighted notebook exports;
 - Diagram Builder controls;
 - browser-side SVG/PNG/PDF diagram export;
-- CDN-loaded browser rendering libraries.
+- locally provisioned browser rendering libraries.
 
 These features remain available in the standalone app, but they are not requirements of the public Python API.
 

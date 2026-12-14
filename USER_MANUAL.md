@@ -83,7 +83,7 @@ Useful commands:
 | **Open Editor Window** | Detach the text editor into another browser window |
 | **Open Preview Window** | Detach the preview; preserve PDF page/zoom position when available |
 
-Markdown preview supports headings, tables, lists, fenced code, formulas, and Mermaid diagrams. Browser-rendering libraries may be loaded from external CDNs; consult the installation guide before assuming the preview is fully offline.
+Markdown preview supports headings, tables, lists, fenced code, formulas, and Mermaid diagrams. Browser-rendering libraries are served locally. Install the local browser assets using the installation guide; when absent, rich previews degrade without contacting CDNs.
 
 ## 4. LaTeX papers and PDF compilation
 
@@ -243,7 +243,7 @@ See [INSTALL.md](INSTALL.md) for the `pah.runtimes` adapter and PAH-managed stor
 
 | Symptom | Suggested check |
 | --- | --- |
-| Blank or missing Markdown/diagram preview | Check browser asset loading and any required CDN resources. |
+| Blank or missing Markdown/diagram preview | Check the installed local preview assets; there is no CDN fallback. |
 | Notebook run fails | Verify Jupyter dependencies, available `python3` kernel, and local file permissions. |
 | Missing converted presentation format | Check the availability reason in **Style & export…**, then local Quarto or TeX tools. |
 | Native Beamer main not listed | Confirm the Documents Root and whether the `.tex` file is a complete Beamer entrypoint. |

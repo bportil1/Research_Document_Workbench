@@ -5,6 +5,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
+from .external_access import external_permission
+
 
 @dataclass(frozen=True)
 class CompilationResult:
@@ -72,6 +74,9 @@ def compile_with_tectonic(
     source_file: Path, output_dir: Path, *, env: dict[str, str] | None = None,
     no_network: bool = False,
 ) -> subprocess.CompletedProcess[str]:
+    # Cache-only when the current policy denies external package acquisition.
+    # Explicit no_network remains a stronger caller restriction.
+    no_network = no_network or not external_permission("dependency_download")["permitted"]
     command = [
         "tectonic",
         *(["--only-cached"] if no_network else []),

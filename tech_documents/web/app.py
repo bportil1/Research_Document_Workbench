@@ -39,6 +39,24 @@ app = Flask(
 )
 app.config["MAX_CONTENT_LENGTH"] = 40 * 1024 * 1024
 
+# Browser requests do not carry the Python runtime policy. Keep the managed UI
+# local even when provisioning is permitted, so an already-open page cannot
+# retain permission after revocation. Permit local assets, blob workers and
+# notebook image data, but no automatic external subresource/connection loads.
+LOCAL_BROWSER_CSP = (
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; "
+    "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+    "font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; "
+    "worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; "
+    "base-uri 'self'; form-action 'self'"
+)
+
+
+@app.after_request
+def restrict_browser_resources(response: Response) -> Response:
+    response.headers["Content-Security-Policy"] = LOCAL_BROWSER_CSP
+    return response
+
 
 def _abort_engine_error(exc: DocumentEngineError) -> None:
     abort(exc.status_code, exc.message)

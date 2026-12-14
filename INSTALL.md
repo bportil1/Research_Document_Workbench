@@ -98,16 +98,19 @@ A missing executable is not necessarily a failed Workbench installation; it limi
 
 ## 4. Browser assets and connectivity
 
-The source tree contains local app CSS/JavaScript. It also references some CDN-hosted libraries (including KaTeX, Mermaid, and syntax highlighting); the Diagram Builder's browser-side PDF export uses jsPDF. Notebook slide presentation/export uses a vendored local Reveal.js distribution, and notebook code editing can use vendored Ace.
+The live Workbench uses local browser assets only (including Markdown rendering, sanitization, KaTeX, Mermaid, syntax highlighting, jsPDF, Ace and Reveal.js). It does not fall back to CDNs. Missing libraries reduce rich rendering capabilities, but source editing and local file operations remain available.
 
-To provision vendored assets in a source checkout, after reviewing the scripts and ensuring external retrieval is permitted:
+Managed provisioning through PAH setup uses the current canonical external communication policy. In standalone mode, install PAH_Shared 0.4.1 or a compatible runtime policy contract from a trusted local source, and explicitly consent to the network operation only when appropriate:
 
 ```bash
-python scripts/vendor_ace.py
-python scripts/vendor_reveal.py
+python scripts/vendor_ace.py --allow-external
+python scripts/vendor_reveal.py --allow-external
+python scripts/vendor_preview.py --allow-external
 ```
 
-These scripts may download browser assets. Do not run them expecting a fully offline workflow. In a restricted environment, supply and verify the required assets locally instead. An offline backend does not ensure browser preview libraries are offline unless their assets are available locally.
+These commands intentionally download pinned browser distributions. They do not override managed policy or hard offline flags. For an offline installation, copy an already provisioned, verified `tech_documents/web/static/vendor/` tree from a trusted local installation instead. The generated vendor directories are ignored by Git; retain their upstream notices. No download is started when opening a document or the Workbench UI.
+
+When permission is denied, Tectonic uses its local cache (`--only-cached`); install required TeX packages beforehand. External images or scripts in the live browser preview are blocked. Notebook execution, TeX/Quarto execution and files opened in an external browser remain trusted-content operations, not an OS network sandbox.
 
 ## 5. Storage and project boundaries
 
@@ -169,7 +172,7 @@ For the standalone UI, create a small Markdown document, save it, confirm the pr
 | Notebook kernel unavailable | Verify `ipykernel`, the local `python3` kernel and notebook dependencies in the active environment. |
 | Reveal.js slides unavailable offline | Verify `scripts/vendor_reveal.py` outputs are installed locally. |
 | PowerPoint, Beamer or Word export unavailable | Check Quarto; for PDF/Beamer also check a local TeX engine. |
-| Some Markdown/diagram previews require connectivity | Browser-side KaTeX/Mermaid/highlight/jsPDF may still load via CDN. |
+| Rich Markdown/diagram preview unavailable | Verify the local preview vendor tree; there is no CDN fallback. |
 | PAH cannot launch a new instance | Confirm installation in PAH's interpreter and discovery of the `pah.runtimes` adapter. |
 | A linked folder is missing | Confirm the external path still exists; attaching does not copy it. |
 
